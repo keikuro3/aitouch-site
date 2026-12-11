@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AiTouch 資料受け取りサービス</title>
+<meta name="claude:search" content="展示会のブースに置いた製品QRを来場者がスマートフォンで読むだけで、資料が届き、出展社にリード情報が届くサービス「AiTouch」の製品紹介ページ。3つのメリット、4ステップの使い方をスマホ画面で示し、主催者向けの案内施策、導入の流れ、よくある質問を含む。白地にティールの落ち着いたSaaS型ランディングページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a refined SaaS product page: few words, large type, real screens, lots of air
+   IDEA   the booth's product QR card: one scan hands the visitor a document and hands the exhibitor a lead
+   PICTURE hero: the product QR card on the counter, the visitor's phone showing the received document, a lead notice to the exhibitor
+   COLOUR white, ink #0f2433, AiMeet teal #0b9aa5 leading, pale teal fields, coral #e5606a only for the one key phrase
+   TYPE   Noto Sans JP 900/700/400 with Inter for figures and small English labels
+   LAYOUT hero text left and product scene right; sections centred with generous space; phone stacks text, scene, content */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a22);--sub:light-dark(#f1f8f8,#10232c);--ink:light-dark(#0f2433,#e6f1f3);--mut:light-dark(#5a6b78,#9fb3bd);--line:light-dark(#dde8ea,#21363f);--card:light-dark(#ffffff,#132a34);--tl:#0b9aa5;--tl2:light-dark(#0a8792,#4cc9d1);--tint:light-dark(#e3f4f5,#163a44);--co:light-dark(#e5606a,#ff8a92);--ok:#12a26b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip;font-feature-settings:"palt"}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding-block:clamp(64px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sub{background:var(--sub)}
+.lab{font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:var(--tl2);display:block;margin-bottom:12px}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.4;margin:0 0 16px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;line-height:1.5;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.lead{color:var(--mut);font-size:17px;max-width:38em}
+.c{text-align:center}.c .lead{margin-inline:auto}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:22px}
+.brand b{font-family:Inter;font-size:20px;padding-left:12px;border-left:1px solid var(--line);letter-spacing:-.01em}
+:root[data-theme=dark] .brand img{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{filter:brightness(0) invert(1)}}
+.links{display:flex;gap:4px 26px;flex-wrap:wrap;margin-left:auto;font-size:14px;font-weight:500;align-items:center}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover{color:var(--tl2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 28px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--tl);white-space:nowrap}
+.btn.p{background:var(--tl);color:#fff}
+.btn.p:hover{background:#08808a;border-color:#08808a}
+.btn.o{color:var(--tl2);background:transparent}
+.links .btn{min-height:40px;padding:6px 20px;font-size:14px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7fd3d9;outline-offset:3px}
+.hero{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,80px);background:radial-gradient(1000px 520px at 80% 30%,var(--tint),transparent 70%)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.pat{display:inline-block;font-size:13px;font-weight:700;color:var(--tl2);border:1px solid color-mix(in srgb,var(--tl) 40%,transparent);border-radius:999px;padding:3px 14px}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.3;margin:18px 0 20px;font-weight:900;text-wrap:balance}
+.nw{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--co)}
+.hero .lead{margin-bottom:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.nums{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:36px}
+.nums div{font-size:13px;color:var(--mut)}
+.nums b{display:block;font-family:Inter;font-size:30px;line-height:1.15;color:var(--ink);white-space:nowrap;font-weight:700}
+.nums b small,.nums b i{font-family:"Noto Sans JP";font-size:14px;font-style:normal;margin:0 2px}
+.scene{position:relative;height:clamp(420px,44vw,540px)}
+.pop{position:absolute;left:2%;bottom:6%;width:44%;max-width:240px;background:var(--card);border-radius:14px;box-shadow:0 30px 50px rgba(15,36,51,.16);overflow:hidden;transform:rotate(-4deg)}
+.pop .top{background:#0b9aa5;color:#fff;padding:14px 16px 12px;font-weight:900;font-size:15px;line-height:1.4}
+.pop .top small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.pop .qrb{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}
+.pop .qrb div{width:76%;background:#fff;padding:6px;border-radius:6px}
+.pop .qrb span{font-size:12px;color:var(--mut)}
+.scene .phone{position:absolute;right:16%;top:0;width:min(250px,46%)}
+.note{position:absolute;right:0;bottom:10%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 18px 36px rgba(15,36,51,.14);font-size:13px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;max-width:270px;z-index:3}
+.note .av{width:36px;height:36px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+.note b{display:block;font-size:14px}
+.note span{color:var(--mut)}
+.phone{aspect-ratio:9/19;background:#101b22;border-radius:36px;padding:8px;box-shadow:0 30px 56px rgba(15,36,51,.24);position:relative}
+.phone::before{content:"";position:absolute;top:14px;left:50%;width:66px;height:17px;margin-left:-33px;background:#101b22;border-radius:10px;z-index:2}
+.scr{height:100%;border-radius:29px;background:#f4f7f8;color:#0f2433;overflow:hidden;display:flex;flex-direction:column;font-size:12px;line-height:1.5}
+.sb{display:flex;justify-content:space-between;padding:9px 20px 4px;font-family:Inter;font-weight:600;font-size:11px;background:#fff}
+.hd{background:linear-gradient(135deg,#0b9aa5,#1a7fc4);color:#fff;text-align:center;padding:12px 10px 30px}
+.hd b{display:block;font-size:13px}
+.hd small{font-size:10px;opacity:.85}
+.bd{flex:1;padding:0 12px;margin-top:-20px;display:flex;flex-direction:column;gap:8px}
+.cd{background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 8px rgba(15,36,51,.06);text-align:center}
+.cd .t{font-size:11px;color:#5a6b78}
+.cd .q{width:46%;margin:8px auto;background:#fff;border:1px solid #dde8ea;border-top:8px solid #33495a;border-radius:4px;padding:6px}
+.cd b{font-size:13px}
+.ic{width:34px;height:34px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center}
+.ic.ok{background:#12a26b}
+.cb{border-radius:999px;padding:7px;text-align:center;font-weight:700;font-size:11.5px;color:#fff;background:#0b9aa5}
+.cb.g{background:#12a26b}
+.url{background:#fff;border-top:1px solid #e3eaec;padding:7px 12px 10px;font-family:Inter;font-size:10.5px;color:#5a6b78;text-align:center}
+.hist{background:#fff;border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start;text-align:left}
+.hist i{width:14px;height:14px;border-radius:3px;background:#12a26b;margin-top:3px}
+.hist b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist span{font-size:10.5px;color:#5a6b78;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:10px;color:#5a6b78}
+.kp b{display:block;font-family:Inter;font-size:17px;color:#0f2433}
+.logos{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:center;align-items:center;margin-top:18px}
+.logos img{height:34px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:.2s}
+.logos img:hover{filter:none;opacity:1}
+.lt{font-size:13px;color:var(--mut);text-align:center;margin:0}
+.trust{padding-block:8px 56px;border-bottom:1px solid var(--line)}
+.mer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.mc{display:flex;flex-direction:column}
+.vis{background:var(--sub);border-radius:20px;height:220px;display:grid;place-items:center;padding:22px;margin-bottom:22px}
+.mc .no{font-family:Inter;font-weight:700;color:var(--tl2);font-size:14px}
+.mc p{color:var(--mut);font-size:15px;margin:0}
+.st{background:var(--card);border-radius:12px;padding:10px 14px;box-shadow:0 6px 16px rgba(15,36,51,.07);display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;width:100%;max-width:280px}
+.st+.st{margin-top:10px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.tg{font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.tg.gr{background:light-dark(#eef1f3,#22343d);color:var(--mut)}
+.tg.tl{background:var(--tint);color:var(--tl2)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:8px;width:100%;max-width:300px}
+.pair .st{flex-direction:column;align-items:flex-start;gap:2px;padding:12px;margin:0}
+.pair .st small{color:var(--mut);font-size:12px}
+.pair .mid{width:44px;height:44px;border-radius:50%;background:var(--tl);display:grid;place-items:center}
+.tline{width:100%;max-width:290px;position:relative;padding-left:18px}
+.tline::before{content:"";position:absolute;left:4px;top:8px;bottom:52px;width:2px;background:color-mix(in srgb,var(--tl) 35%,transparent)}
+.tline div{position:relative;font-size:14px;display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.tline div::before{content:"";position:absolute;left:-18px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--tl)}
+.tline time{font-family:Inter;color:var(--mut);font-size:13px;white-space:nowrap}
+.tline .hot{margin:8px 0 0 -18px;background:var(--card);border-radius:10px;padding:8px 12px;box-shadow:0 6px 16px rgba(15,36,51,.07);align-items:center}
+.tline .hot::before{display:none}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px}
+.fs{display:flex;flex-direction:column;align-items:center;text-align:center}
+.fs .fv{height:430px;display:flex;align-items:flex-end;justify-content:center;width:100%;margin-bottom:22px}
+.fs .phone{width:100%;max-width:205px}
+.fs .no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tl);color:#fff;font-family:Inter;font-weight:700;font-size:14px;margin-bottom:10px}
+.fs p{color:var(--mut);font-size:15px;margin:0;max-width:17em}
+.once{display:inline-block;background:color-mix(in srgb,var(--co) 14%,transparent);color:var(--co);font-size:12px;font-weight:700;border-radius:999px;padding:0 10px;margin-top:8px}
+.stand{width:100%;max-width:210px}
+.stand .pop{position:static;width:100%;max-width:none;transform:none}
+.counter{height:16px;background:light-dark(#d9e4e6,#22343d);border-radius:4px;margin-top:-2px}
+.can{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--line)}
+.can div{padding:28px 22px 0 0}
+.can svg{width:34px;height:34px;margin-bottom:12px}
+.can b{display:block;font-size:16px;line-height:1.5}
+.org{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.ben{list-style:none;padding:0;margin:24px 0 0}
+.ben li{padding:16px 0;border-top:1px solid var(--line)}
+.ben b{display:block}
+.ben span{color:var(--mut);font-size:15px}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kc{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.kc .kv{background:var(--tint);height:130px;display:grid;place-items:center}
+.kc .kv svg{height:104px;width:100%}
+.kc .kt{padding:16px 18px 18px}
+.kc h3{font-size:17px;margin:0 0 4px}
+.kc p{font-size:14px;color:var(--mut);margin:0}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:48px;position:relative}
+.steps5::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
+.steps5 div{position:relative;padding-right:18px}
+.steps5 .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid var(--tl);color:var(--tl2);font-family:Inter;font-weight:700;font-size:14px;margin-bottom:16px;position:relative}
+.steps5 .key .n{background:var(--co);border-color:var(--co);color:#fff}
+.steps5 .key h3::after{content:"早めに";margin-left:8px;font-size:12px;color:var(--co);border:1px solid var(--co);border-radius:999px;padding:0 8px;vertical-align:2px;font-weight:700;white-space:nowrap;display:inline-block}
+.steps5 p{font-size:14px;color:var(--mut);margin:0}
+.y27{margin-top:56px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 32px}
+.y27 b{font-family:Inter;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--tl2);letter-spacing:-.03em}
+.y27 p{margin:0}
+.pv{margin-top:40px;border:1.5px dashed color-mix(in srgb,var(--tl) 45%,transparent);border-radius:18px;padding:8px 26px 14px;background:var(--card)}
+.pv .warn{display:inline-block;margin:16px 0 6px;background:color-mix(in srgb,var(--co) 14%,transparent);color:var(--co);font-size:13px;font-weight:700;border-radius:999px;padding:1px 12px}
+.pv dl{display:grid;grid-template-columns:minmax(10em,auto) minmax(0,1fr);margin:0}
+.pv dt,.pv dd{margin:0;padding:13px 8px 13px 0;border-bottom:1px solid var(--line)}
+.pv dt{font-weight:700}.pv dd{color:var(--mut)}
+.pv dl>:nth-last-child(-n+2){border-bottom:0}
+.faq{max-width:820px;margin:40px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;padding:20px 0;min-height:44px;list-style:none;display:flex;gap:16px;align-items:baseline}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:Inter;color:var(--tl2)}
+.faq summary::after{content:"+";margin-left:auto;font-family:Inter;color:var(--mut);font-size:20px}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--mut);padding:0 0 12px 28px}
+.end{background:linear-gradient(135deg,#0b9aa5,#1a7fc4);color:#fff;text-align:center}
+.end h2{color:#fff}
+.end p{opacity:.92}
+.end .btn{background:#fff;color:#0a8792;border-color:#fff;margin-top:16px}
+footer{background:#0b1a22;color:#9fb3bd;font-size:13px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between}
+footer img{height:22px;filter:brightness(0) invert(1);opacity:.85}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}.can{grid-template-columns:repeat(2,minmax(0,1fr))}.steps5{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.steps5::before{display:none}.org{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr)}.scene{max-width:560px;width:100%;margin:0 auto}.mer{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}.links a:not(.btn){display:none}}
+@media(max-width:600px){.flow,.can,.steps5,.kit{grid-template-columns:minmax(0,1fr)}.fs .fv{height:auto}.fs .phone{max-width:220px}.scene{height:440px}.scene .phone{right:4%;width:52%}.pop{width:46%}.note{max-width:230px;bottom:2%}.pv dl{grid-template-columns:minmax(0,1fr)}.pv dt{border-bottom:0;padding-bottom:0}.y27{grid-template-columns:minmax(0,1fr)}.logos img{height:26px}.links .btn{padding:6px 14px}.brand b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="img/aimeet.png" alt="AiMeet"><b>AiTouch</b></a>
+  <div class="links"><a href="#merit">メリット</a><a href="#how">使い方</a><a href="#organizer">主催者の方へ</a><a href="#intro">導入の流れ</a><a href="#faq">よくある質問</a><a class="btn p" href="#contact">導入のご相談</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap hg">
+  <div>
+    <span class="pat">特許取得技術　特許第7932815号</span>
+    <h1><span class="nw">製品QRを読むだけ。</span><br><span class="nw">接客できなかった</span><span class="nw">来場者も、</span><br><em>見込み客に。</em></h1>
+    <p class="lead">来場者がブースの製品QRをスマホで読むと、資料がその場で届き、出展社には来場者のリード情報が届きます。</p>
+    <div class="ctas"><a class="btn p" href="#contact">導入のご相談</a><a class="btn o" href="#how">使い方を見る</a></div>
+    <div class="nums">
+      <div><b>1,000<small>社以上</small></b>AiMeet導入実績</div>
+      <div><b>80<small>展示会</small></b>AiMeet運用実績</div>
+      <div><b><i>最大</i>13<small>万人</small></b>対応した来場者規模</div>
+    </div>
+  </div>
+  <div class="scene" aria-label="ブースの製品QRをスマートフォンで読み取り、資料を取得し、出展社にリード情報が送られる様子">
+    <div class="pop"><div class="top"><small>製品資料は</small>ペーパーレスで</div><div class="qrb"><div class="qx" data-seed="41"></div><span>製品資料はこちら</span></div></div>
+    <div class="phone"><div class="scr" data-screen="got"></div></div>
+    <div class="note"><div class="av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b9aa5" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg></div><div><b>リード情報を受け取りました</b><span>製品カタログ・14:22</span></div></div>
+  </div>
+</div></header>
+
+<div class="band trust"><div class="wrap"><p class="lt">AiMeetを導入いただいた展示会（一部）</p><div class="logos" id="logos"></div></div></div>
+
+<section class="band" id="merit"><div class="wrap">
+  <div class="c"><span class="lab">Merit</span><h2>AiTouch導入の3つのメリット</h2><p class="lead">来場者が自分で製品QRを読むので、スタッフが接客できなかった来場者との接点も残ります。</p></div>
+  <div class="mer">
+    <div class="mc">
+      <div class="vis"><div style="width:100%;display:grid;justify-items:center">
+        <div class="st"><span><i class="dot" style="background:#a9b6bf"></i>スタッフ</span><span class="tg gr">接客中</span></div>
+        <div class="st"><span><i class="dot" style="background:#12a26b"></i>製品QR</span><span class="tg tl">リード獲得 +1</span></div>
+        <div class="st"><span><i class="dot" style="background:#12a26b"></i>製品QR</span><span class="tg tl">リード獲得 +1</span></div>
+      </div></div>
+      <span class="no">01</span><h3>対応中でもリードを獲得</h3><p>スタッフが不在のときや接客中でも、来場者が製品QRを読めばリードが残ります。</p>
+    </div>
+    <div class="mc">
+      <div class="vis"><div class="pair">
+        <div class="st"><small>来場者へ</small><b>製品資料</b></div>
+        <div class="mid"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 9V5a1 1 0 011-1h4M15 4h4a1 1 0 011 1v4M20 15v4a1 1 0 01-1 1h-4M9 20H5a1 1 0 01-1-1v-4M4 12h16"/></svg></div>
+        <div class="st"><small>出展社へ</small><b>リード情報</b></div>
+      </div></div>
+      <span class="no">02</span><h3>資料とリードを同時に獲得</h3><p>1回のスキャンで、資料のダウンロードと出展社への情報提供が同時に行われます。紙の資料の手間も減ります。</p>
+    </div>
+    <div class="mc">
+      <div class="vis"><div class="tline">
+        <div>製品A　カタログ<time>10:12</time></div>
+        <div>製品B　仕様書<time>11:05</time></div>
+        <div>製品A　紹介動画<time>13:40</time></div>
+        <div class="hot"><span>関心が高い製品</span><span class="tg tl">製品A</span></div>
+      </div></div>
+      <span class="no">03</span><h3>関心履歴で営業を効率化</h3><p>製品ごとの関心と訪問履歴が自動でたまり、展示会後のフォローの優先順位が付けやすくなります。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sub" id="how"><div class="wrap">
+  <div class="c"><span class="lab">How it works</span><h2>使い方は、4ステップ</h2><p class="lead">入場証の読み取りは最初の1回だけ。2回目からは、製品QRを読むたびに資料とリード情報がやりとりされます。</p></div>
+  <div class="flow">
+    <div class="fs"><div class="fv"><div class="stand"><div class="pop"><div class="top"><small>製品資料は</small>ペーパーレスで</div><div class="qrb"><div class="qx" data-seed="77"></div><span>製品資料はこちら</span></div></div><div class="counter"></div></div></div><span class="no">1</span><h3>ブースに製品QRを置く</h3><p>製品ごとのQRを置くだけで、紙を使わずに資料を配れます。</p></div>
+    <div class="fs"><div class="fv"><div class="phone"><div class="scr" data-screen="badge"></div></div></div><span class="no">2</span><h3>来場者がスマホで読む</h3><p>初回だけ、入場証のQRを読んで本人を確認します。</p><span class="once">初回のみ</span></div>
+    <div class="fs"><div class="fv"><div class="phone"><div class="scr" data-screen="got"></div></div></div><span class="no">3</span><h3>資料を取得、リードを提供</h3><p>資料をその場でダウンロード。同時にリード情報が出展社に届きます。</p></div>
+    <div class="fs"><div class="fv"><div class="phone"><div class="scr" data-screen="hist"></div></div></div><span class="no">4</span><h3>訪問履歴が自動で残る</h3><p>読み取った記録は来場者のAiVisitorに自動で追加されます。</p></div>
+  </div>
+  <div class="can">
+    <div><svg viewBox="0 0 34 34" fill="none" stroke="#0b9aa5" stroke-width="2"><rect x="3" y="3" width="11" height="11" rx="2"/><rect x="20" y="3" width="11" height="11" rx="2"/><rect x="3" y="20" width="11" height="11" rx="2"/><path d="M20 20h4v4M31 20v11h-7M20 27v4"/></svg><b>資料取得とリード獲得を同時に</b></div>
+    <div><svg viewBox="0 0 34 34" fill="none" stroke="#0b9aa5" stroke-width="2"><rect x="9" y="3" width="16" height="28" rx="3"/><path d="M15 26h4"/></svg><b>接触レスでスムーズな情報提供</b></div>
+    <div><svg viewBox="0 0 34 34" fill="none" stroke="#0b9aa5" stroke-width="2" stroke-linecap="round"><circle cx="17" cy="17" r="13"/><path d="M17 10v7l5 3"/></svg><b>スキャンのたびに最新の接点情報</b></div>
+    <div><svg viewBox="0 0 34 34" fill="none" stroke="#0b9aa5" stroke-width="2.4" stroke-linecap="round"><path d="M6 29V19M13 29V12M20 29V16M27 29V6"/></svg><b>訪問履歴の可視化で営業を効率化</b></div>
+  </div>
+</div></section>
+
+<section class="band" id="organizer"><div class="wrap org">
+  <div>
+    <span class="lab">For organizers</span>
+    <h2>主催者にとっても、運営がシンプルに</h2>
+    <p class="lead">資料配布をデジタルにすることで、運営の手間と紙を減らしながら、来場者と出展社の接点を増やします。</p>
+    <ul class="ben">
+      <li><b>来場者の動き・関心の見える化</b><span>どのブースの資料が読まれたかを把握できます。</span></li>
+      <li><b>紙の削減・CO₂削減</b><span>カタログの印刷と配布を減らせます。</span></li>
+      <li><b>運営の効率化</b><span>資料配布や情報案内をデジタル化します。</span></li>
+    </ul>
+  </div>
+  <div>
+    <p style="font-weight:700;margin-bottom:16px">来場者への案内（他の展示会での実施例）</p>
+    <div class="kit">
+      <div class="kc"><div class="kv"><svg viewBox="0 0 200 104" aria-hidden="true"><path d="M100 0v16" stroke="#0f2433" stroke-width="3"/><rect x="72" y="14" width="56" height="88" rx="6" fill="#fff" stroke="#c6d8db"/><rect x="72" y="14" width="56" height="16" rx="6" fill="#33495a"/><rect x="72" y="24" width="56" height="6" fill="#33495a"/><g class="mq" data-x="82" data-y="38" data-s="24"></g><rect x="78" y="74" width="44" height="16" rx="8" fill="#0b9aa5"/><text x="100" y="85.5" text-anchor="middle" fill="#fff" font-size="8" font-family="Inter" font-weight="700">AiTouch</text></svg></div><div class="kt"><h3>来場者バッジに掲載</h3><p>資料取得を示すロゴを入れます。</p></div></div>
+      <div class="kc"><div class="kv"><svg viewBox="0 0 200 104" aria-hidden="true"><path d="M78 104l8-30M122 104l-8-30M100 104V74" stroke="#0f2433" stroke-width="3"/><rect x="62" y="2" width="76" height="72" rx="3" fill="#fff" stroke="#0f2433" stroke-width="2.5"/><rect x="62" y="2" width="76" height="16" fill="#0b9aa5"/><g class="mq" data-x="84" data-y="26" data-s="32"></g><text x="152" y="22" fill="#0f2433" font-size="12" font-family="Inter" font-weight="700">A0</text><text x="152" y="40" fill="#5a6b78" font-size="12" font-family="Inter" font-weight="700">A1</text></svg></div><div class="kt"><h3>会場入口に大型看板</h3><p>A0またはA1サイズで設置します。</p></div></div>
+      <div class="kc"><div class="kv"><svg viewBox="0 0 200 104" aria-hidden="true"><rect x="22" y="8" width="156" height="90" rx="8" fill="#fff" stroke="#c6d8db"/><path d="M22 24h156" stroke="#c6d8db"/><circle cx="34" cy="16" r="3" fill="#c6d8db"/><circle cx="44" cy="16" r="3" fill="#c6d8db"/><rect x="34" y="36" width="64" height="8" rx="3" fill="#0f2433"/><rect x="34" y="50" width="80" height="5" rx="2" fill="#b8c6cc"/><rect x="34" y="60" width="66" height="5" rx="2" fill="#b8c6cc"/><rect x="34" y="74" width="44" height="12" rx="6" fill="#0b9aa5"/><rect x="128" y="34" width="38" height="54" rx="6" fill="#e3f4f5" stroke="#0b9aa5"/></svg></div><div class="kt"><h3>公式サイトで紹介</h3><p>使い方を展示会サイトに掲載します。</p></div></div>
+      <div class="kc"><div class="kv"><svg viewBox="0 0 200 104" aria-hidden="true"><g transform="rotate(-5 100 52)"><rect x="66" y="4" width="68" height="96" rx="3" fill="#fff" stroke="#c6d8db"/><rect x="66" y="4" width="68" height="30" fill="#0b9aa5"/><rect x="74" y="12" width="40" height="6" rx="3" fill="#fff"/><rect x="74" y="22" width="26" height="4" rx="2" fill="#bfe9ec"/><g class="mq" data-x="74" data-y="46" data-s="26"></g><rect x="106" y="50" width="20" height="4" rx="2" fill="#b8c6cc"/><rect x="106" y="60" width="16" height="4" rx="2" fill="#b8c6cc"/></g></svg></div><div class="kt"><h3>配布チラシ</h3><p>読み取り方を来場者に案内します。</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sub" id="intro"><div class="wrap">
+  <div class="c"><span class="lab">Introduction</span><h2>導入の流れ</h2><p class="lead">出展社にリード情報を渡す仕組みのため、来場者向け個人情報ポリシーへの記載を、最初の段階で主催者さまと一緒に決めます。</p></div>
+  <div class="steps5">
+    <div><span class="n">1</span><h3>ご相談</h3><p>会場規模、出展社数、入場証の運用を伺います。</p></div>
+    <div class="key"><span class="n">2</span><h3>個人情報の取扱い</h3><p>ポリシーへの記載内容と同意の取り方を確定します。</p></div>
+    <div><span class="n">3</span><h3>製品QRの準備</h3><p>出展社ごとに製品QRと資料を登録します。</p></div>
+    <div><span class="n">4</span><h3>来場者への案内</h3><p>バッジ、大型看板、公式サイト、チラシで伝えます。</p></div>
+    <div><span class="n">5</span><h3>会期中・会期後</h3><p>資料取得とリード提供、履歴の確認を行います。</p></div>
+  </div>
+  <div class="y27"><b>2027</b><p><strong>2027年以降、各展示会でのAiTouch利用を広げていきます。</strong><br><span style="color:var(--mut)">個人情報ポリシーの準備期間を見込んで、お早めにご相談ください。</span></p></div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <div class="c"><span class="lab">FAQ</span><h2>よくある質問</h2></div>
+  <div class="faq">
+    <details><summary>入場証は毎回読み取る必要がありますか？</summary><p>いいえ。入場証の読み取りは初回だけです。2回目からは製品QRを読むだけで、資料の取得とリード情報の提供が行われます。</p></details>
+    <details><summary>来場者はどうやって使いますか？</summary><p>スマートフォンでブースの製品QRを読み取ると、ブラウザでAiTouchの画面が開き、資料を取得できます。</p></details>
+    <details><summary>出展社には何が届きますか？</summary><p>製品QRが読まれるたびに、読んだ来場者のリード情報が届きます。提供する項目は展示会ごとの個人情報の取扱いに従います。</p></details>
+    <details><summary>受け取った資料や訪問の記録は残りますか？</summary><p>はい。読み取った記録は来場者のAiVisitorに訪問履歴として自動で追加されます。</p></details>
+  </div>
+</div></section>
+
+<section class="band end" id="contact"><div class="wrap">
+  <h2>接客できなかった来場者も、見込み客に。</h2>
+  <p>2027年の展示会での導入について、主催者さま・出展社さまからのご相談を受け付けています。</p>
+  <a class="btn" href="https://techsor.co.jp/aimeet" target="_blank" rel="noopener">お問い合わせ</a>
+</div></section>
+<footer><div class="wrap">
+  <img src="img/techsor.svg" alt="株式会社テクサー">
+  <span>AiTouch（特許第7932815号）・AiMeet®</span>
+  <span>© TECHSOR Inc.</span>
+</div></footer>
+
+<script>
+{
+  const qr=(seed,fg='#0f2433',x=0,y=0,s=100)=>{
+    let r=seed;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+    const n=17,c=s/n;let o='';
+    const fin=(i,j)=>(i<8&&j<8)||(i>=n-8&&j<8)||(i<8&&j>=n-8);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(fin(i,j))continue;if(rnd()<.5)o+=`<rect x="${(x+i*c).toFixed(2)}" y="${(y+j*c).toFixed(2)}" width="${(c+.15).toFixed(2)}" height="${(c+.15).toFixed(2)}"/>`}
+    for(const[a,b]of[[0,0],[n-7,0],[0,n-7]]){const X=x+a*c,Y=y+b*c;o+=`<rect x="${X+c/2}" y="${Y+c/2}" width="${c*6}" height="${c*6}" fill="none" stroke="${fg}" stroke-width="${c}"/><rect x="${X+c*2}" y="${Y+c*2}" width="${c*3}" height="${c*3}"/>`}
+    return `<g fill="${fg}">${o}</g>`;
+  };
+  const qsvg=seed=>`<svg viewBox="0 0 100 100" style="display:block;width:100%">${qr(seed)}</svg>`;
+  document.querySelectorAll('.qx').forEach(d=>{d.innerHTML=qsvg(+d.dataset.seed)});
+  document.querySelectorAll('.mq').forEach((g,i)=>{g.outerHTML=qr(31+i*13,'#0f2433',+g.dataset.x,+g.dataset.y,+g.dataset.s)});
+
+  const sb='<div class="sb"><span>10:24</span><span>●●● 5G</span></div>';
+  const url='<div class="url">aitouch.aimeet.jp</div>';
+  const hd=(a,b)=>`<div class="hd"><b>${a}</b><small>${b}</small></div>`;
+  const chk='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+  const scr={
+    badge:sb+hd('製品情報','スキャンして資料を取得')+`<div class="bd"><div class="cd"><div class="t">入場証をスキャンしてください</div><div class="q">${qsvg(9)}</div><div class="t">初回のみ・本人確認</div></div><div class="cb">スキャン開始</div></div>`+url,
+    got:sb+hd('製品情報','スキャンして資料を取得')+`<div class="bd"><div class="cd"><div class="t">サンプル精機</div><b>製品カタログ 2027</b></div><div class="cd"><div class="ic ok">${chk}</div><b>資料を取得しました</b><div class="t" style="margin-top:4px">このスキャン情報を出展社に送信しました。ご来場ありがとうございます。</div></div><div class="cb g">資料を開く</div></div>`+url,
+    hist:sb+hd('AiVisitor','訪問履歴')+`<div class="bd"><div class="kp"><div>資料取得<b>3</b></div><div>訪問社数<b>2</b></div></div><div class="hist"><i></i><div><b>製品カタログ 2027</b><span>サンプル精機・10:12</span></div></div><div class="hist"><i></i><div><b>センサー仕様書</b><span>見本電機・11:05</span></div></div><div class="hist"><i></i><div><b>製品紹介動画</b><span>サンプル精機・13:40</span></div></div></div>`+url
+  };
+  document.querySelectorAll('[data-screen]').forEach(e=>{e.innerHTML=scr[e.dataset.screen]});
+
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const logos=[['l-interop.svg','Interop Tokyo'],['l-japantex.svg','JAPANTEX'],['l-hospex.svg','HOSPEX Japan'],['l-tf.png','TECHNO-FRONTIER'],['l-logis.png','国際物流総合展'],['l-intermeasure.png','INTERMEASURE'],['l-xtech.svg','日経クロステックNEXT 東京'],['l-powtex.svg','POWTEX'],['l-keisoku.svg','計測展NEXT'],['l-plant.png','プラントショー'],['l-suido.png','水道展'],['l-homeshow.svg','Japan Home Show & Building Show']];
+  document.getElementById('logos').innerHTML=logos.map(([f,n])=>`<img src="img/${f}" alt="${esc(n)}">`).join('');
+}
+</script>
+</body>
+</html>
